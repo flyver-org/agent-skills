@@ -53,7 +53,7 @@ export function reviewSources(config, { vendors = vendorBase, remote = gitRemote
       const pinned = JSON.parse(readFileSync(join(target, 'upstream.json'), 'utf8')).commit;
       const observed = remote.head(source);
       if (!sha.test(observed)) throw new Error('El upstream no devolvió un SHA válido.');
-      if (pinned === observed) {
+      if (pinned === observed && [...installed.values()].every((skill) => skill.commit === observed)) {
         const rows = [...installed.values()].map((skill) => '- ' + skill.name + ' @ ' +
           (skill.version ?? 'sin versión declarada') + ': hashes verificados');
         sections.push(['## Fuente: ' + source.id, '', 'Ya fijada a ' + pinned + '.', '', ...rows].join('\n'));

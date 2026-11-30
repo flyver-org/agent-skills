@@ -188,3 +188,24 @@ test('installing the Astryx guide copies the instructions, not app dependencies 
   assert.match(md, /pnpm exec astryx init --to skills/);
   assert.match(md, /No agregues reset\.css al CSS global/);
 });
+
+test('preserves exact per-skill provenance in a selective update', (t) => {
+  const manifestUrl = new URL('../vendor/coreyhaines31-marketingskills/upstream.json', import.meta.url);
+  const manifest = JSON.parse(readFileSync(manifestUrl, 'utf8'));
+  const root = temp(t);
+  const sourceDir = fileURLToPath(new URL('.', manifestUrl));
+  const dest = join(root, 'coreyhaines31-marketingskills');
+  cpSync(sourceDir, dest, { recursive: true });
+  const fixture = '1'.repeat(40);
+  manifest.skills['customer-research'].commit = fixture;
+  const lock = join(dest, 'upstream.json');
+  const write = () => writeFileSync(lock, JSON.stringify(manifest));
+  write();
+  const catalog = fileURLToPath(new URL('../skills/', import.meta.url));
+  const skills = loadCatalog(catalog, undefined, root);
+  assert.equal(skills.get('customer-research').commit, fixture);
+  assert.equal(skills.get('copywriting').commit, manifest.skills.copywriting.commit);
+  manifest.skills['customer-research'].commit = 'main';
+  write();
+  assert.throws(() => loadCatalog(catalog, undefined, root), /Commit externo inválido/);
+});

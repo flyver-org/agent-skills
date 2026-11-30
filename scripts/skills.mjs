@@ -148,6 +148,9 @@ export function addVendored(catalog, root, policy) {
     if (catalog.has(name)) throw new Error(`Nombre de skill duplicado: ${name}`);
     const folder = join(contained, name);
     const entry = manifest.skills[name];
+    if (!entry || !/^[a-f0-9]{40}$/.test(entry.commit ?? '')) {
+      throw new Error('Commit externo inválido en el lock: ' + name);
+    }
     const localLicense = join(folder, 'LICENSE');
     const carriesLicense = statIfPresent(localLicense);
     if (carriesLicense && (!carriesLicense.isFile() ||
@@ -155,11 +158,11 @@ export function addVendored(catalog, root, policy) {
       throw new Error('Licencia de paquete diferente al aviso aprobado: ' + policy.id + '/' + name);
     }
     const skill = readSkill('marketing', name, folder, {
-      license: carriesLicense ? undefined : license, commit: manifest.commit, sourceId: policy.id,
+      license: carriesLicense ? undefined : license, commit: entry.commit, sourceId: policy.id,
       guides: name === 'link-building' ? sharedGuides.map((path) => ({ path, source: join(root, path) })) : [],
     });
-    if (skill.version !== entry?.version || entry.commit !== manifest.commit) {
-      throw new Error(`Versión o commit externo distinto en el lock: ${name}`);
+    if (skill.version !== entry.version) {
+      throw new Error(`Versión externa distinta en el lock: ${name}`);
     }
     checkHashes(folder, plainFiles(folder), entry.sha256);
     catalog.set(name, skill);
