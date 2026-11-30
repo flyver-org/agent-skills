@@ -307,13 +307,13 @@
       }
     },
     "customer-research": {
-      "version": "2.0.8",
-      "commit": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+      "version": "2.0.9",
+      "commit": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
       "sha256": {
-        "SKILL.md": "d12b522641884acb385f7a919138b5bfbe4ad9b070bd13a470923eebaa682a4f",
+        "SKILL.md": "b9f9c4bd9fe43e500258be5fac79e3b35a242914526e24dec812042267e40a06",
         "evals/evals.json": "fc8a15d12e582b55fa52ad27925594ab796ebd6a8ea13fed13722f97e4c51f01",
         "references/interviews-and-surveys.md": "56adecdc40af1242464937100349fc1a161627394909551720494bc5ee537076",
-        "references/source-guides.md": "7490a8d04f209d4c8c987530e79d0883a6b42027b86a920fc751cf8ea9904892"
+        "references/source-guides.md": "be2c9760468315851fdccba7dc9c4af5b3eb07686aa9ab2150ee322063f9dd31"
       }
     },
     "directory-submissions": {
