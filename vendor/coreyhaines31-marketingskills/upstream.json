@@ -286,24 +286,26 @@
       }
     },
     "copywriting": {
-      "version": "2.3.6",
-      "commit": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+      "version": "2.4.1",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
       "sha256": {
-        "SKILL.md": "86dc0466493e8ac59ab17a8f28fd1403e2a322921ed2a8f96b2d0c442ad99d01",
+        "SKILL.md": "209ca5af0bd4ee9564167ceb2d7e30f7a04da9da5a95c6f533a664469475a3c1",
         "evals/evals.json": "ccec86052a0edd8646d0e50e63c08e0e971f443d8f6e9178843a1629f79efdb0",
-        "references/ai-tells.md": "b98c3a19b3a75c714d69e80a0076e4c07244b0e833c2ce81ff2631224fb7f7b2",
-        "references/copy-frameworks.md": "4db06c481a904be3e4571ad8f671532c97ec186ddf0fb8aee3e3a56ef8e3d441",
+        "references/ai-tells.md": "42b841f27084ffcb6bcb770e4a2d5efd614fe7987842725404d10fcbbceea903",
+        "references/copy-frameworks.md": "d5c15516c71cbd0cd5e5adc0d0ebb64b78b1b425281c3c7a1f08bbb4af54a6bf",
         "references/natural-transitions.md": "9bd61b0de5be2c4de4ce130c68236b4f290b12737823827a458bb2b4c8584683"
       }
     },
     "cro": {
-      "version": "2.0.6",
-      "commit": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+      "version": "2.2.1",
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
       "sha256": {
-        "SKILL.md": "0f8588aba125de102498ca3bbaa0151c8ebffa0a7ad85c14d992ef16db02fb2d",
-        "evals/evals.json": "62f3003602836e2b49d797ca582e7703629a6b07b131eb77b51b2bb39fe65775",
+        "SKILL.md": "172309b81967043eb4d3ba8ba6142216e4e1775cee44f508e42d1363845d9115",
+        "evals/evals.json": "c8a464871fa42807cf0fad3c1fec38ef9e6024205e6a4aab12025728e10ac3f2",
         "references/experiments.md": "bbcc356c0af36cfaa4556bf9e929deac30c65cafb37f909d7c51d4777fe254ca",
-        "references/form.md": "49b8f29b3da1ae6510572288cad3eb1f3d43a969373443be98b38639746587e6"
+        "references/form.md": "7a705eb84c4833dde288d1320e5833ba00a3062cabf5cef555663d199b007762",
+        "references/screen-simplification.md": "8eb578e3a7f00be1081ab57eefc8683c19af0f68973e538945481262da97e3f1",
+        "scripts/screen-counts.mjs": "a7989617c4d5ed79b98c36b86f19c34428f99fb865e3ce0f161b9e381a5f2855"
       }
     },
     "customer-research": {
