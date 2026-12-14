@@ -102,10 +102,13 @@ test('vendored install includes intact instructions, assets and MIT notice', (t)
   const result = run(...getArgs(target, '--agent', 'claude-code', 'cro'));
   assert.equal(result.status, 0, result.stderr);
   const dest = join(target, '.claude', 'skills', 'cro');
-  assert.deepEqual(readdirSync(dest).sort(), ['LICENSE', 'SKILL.md', 'evals', 'references'].sort());
-  assert.match(readFileSync(join(dest, 'LICENSE'), 'utf8'), /Copyright \(c\) 2025 Corey Haines/);
   const original = loadCatalog().get('cro');
-  assert.equal(readFileSync(join(dest, 'SKILL.md'), 'utf8'), readFileSync(join(original.folder, 'SKILL.md'), 'utf8'));
+  const expected = ['LICENSE', ...readdirSync(original.folder)].sort();
+  assert.deepEqual(readdirSync(dest).sort(), expected);
+  assert.match(readFileSync(join(dest, 'LICENSE'), 'utf8'), /Copyright \(c\) 2025 Corey Haines/);
+  for (const path of ['SKILL.md', 'references/screen-simplification.md', 'scripts/screen-counts.mjs']) {
+    assert.deepEqual(readFileSync(join(dest, path)), readFileSync(join(original.folder, path)));
+  }
 });
 
 test('validator rejects vendored content that differs from the lock', (t) => {
